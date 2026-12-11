@@ -53,3 +53,7 @@
 
 `storage.local.menuState = { "decode": { "charset": "euc-kr", "recent": [{ "method": "Hex", "charset": "euc-kr" }] }, "encode": { ... } }`
 (최근 사용은 3개까지, 가장 최근 것이 맨 앞. 문자셋과 상관없는 방식은 `charset: null`. 내용은 저장하지 않음)
+
+## 라이선스
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md) — 개인·비영리 용도로는 자유롭게 쓰고 고치고 나눌 수 있습니다. 상업적 용도로는 쓸 수 없습니다.
