@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>디코딩·변환 복사 설정</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 system-ui, "Segoe UI", "Malgun Gothic", sans-serif; max-width: 720px; margin: 32px auto; padding: 0 16px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.help { color: #656d76; margin: 0 0 20px; }
+  .add { display: flex; gap: 8px; margin-bottom: 20px; }
+  input { font: inherit; padding: 6px 8px; border: 1px solid #d0d7de; border-radius: 6px; background: transparent; color: inherit; }
+  .add input { flex: 1; }
+  button { font: inherit; padding: 5px 12px; border: 1px solid #d0d7de; border-radius: 6px; background: #f6f8fa; cursor: pointer; color: #1f2328; }
+  button:hover { background: #eef1f4; }
+  button.del { color: #cf222e; }
+  .card { border: 1px solid #d0d7de; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .card.flash { outline: 3px solid #54aeff; }
+  .card h2 { font-size: 15px; margin: 0; flex: 1; font-family: ui-monospace, Consolas, monospace; }
+  .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .row { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .arrow { color: #656d76; }
+  .status { position: fixed; right: 16px; bottom: 16px; background: #1f2328; color: #fff; padding: 6px 12px; border-radius: 8px; opacity: 0; transition: opacity .2s; }
+  .status.on { opacity: 1; }
+  .empty { color: #656d76; }
+  h1.section { margin-top: 36px; }
+  label.opt { display: flex; align-items: center; gap: 6px; margin: -8px 0 20px; cursor: pointer; }
+  .backup { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  p.help.small { font-size: 12px; margin-top: 6px; }
+  table.keys { border-collapse: collapse; margin-bottom: 12px; }
+  table.keys td { padding: 6px 16px 6px 0; }
+  kbd { font: 13px ui-monospace, Consolas, monospace; padding: 2px 8px; border: 1px solid #d0d7de; border-bottom-width: 2px; border-radius: 6px; }
+  .keys-actions { display: flex; align-items: center; gap: 12px; }
+  @media (prefers-color-scheme: dark) {
+    kbd { border-color: #30363d; }
+    p.help, .arrow, .empty { color: #8b949e; }
+    input, .card { border-color: #30363d; }
+    button { background: #21262d; border-color: #30363d; color: #e6edf3; }
+    button:hover { background: #30363d; }
+    button.del { color: #ff7b72; }
+  }
+</style>
+</head>
+<body>
+  <h1>변환 복사 규칙</h1>
+  <p class="help">사이트(도메인)마다 "바꿀 말 → 바뀔 말"을 등록합니다. 그 사이트에서 글자를 선택하고 우클릭 → <b>변환 복사</b>를 고르면 바뀐 글자가 복사됩니다.<br>
+    글자가 정확히 같을 때만 바뀝니다. <code>example.com</code>에 등록하면 <code>www.example.com</code> 같은 하위 주소에도 적용됩니다. 바꾸면 바로 저장됩니다.</p>
+
+  <div class="add">
+    <input id="domain" placeholder="사이트 주소 (예: example.com)" autocomplete="off">
+    <button id="add" type="button">사이트 추가</button>
+  </div>
+
+  <label class="opt"><input id="trim" type="checkbox" checked> 복사할 때 앞뒤 공백·줄바꿈 지우기 (trim)</label>
+
+  <div id="list"></div>
+
+  <div class="backup">
+    <b>규칙 백업</b>
+    <button id="export" type="button">규칙 파일로 저장</button>
+    <button id="import" type="button">규칙 파일 불러오기</button>
+    <input id="import-file" type="file" accept=".json,application/json" hidden>
+    <span id="backup-note" class="empty"></span>
+  </div>
+  <p class="help small">확장을 지우고 다시 설치하거나, Firefox 를 껐다 켜거나, 다른 브라우저·PC 로 옮기면 규칙이 사라집니다.
+    미리 파일로 저장해 두었다가 불러오면 됩니다. 불러온 규칙은 지금 규칙에 더해지고, 같은 사이트에 같은 "바꿀 말"이 있으면 불러온 쪽으로 바뀝니다.</p>
+
+  <h1 class="section">단축키</h1>
+  <p class="help">글자를 드래그한 다음 단축키를 누르면, 우클릭 메뉴 맨 위의 세 항목을 누른 것과 같습니다.<br>
+    다른 프로그램과 겹치거나 바꾸고 싶으면 <b>단축키 바꾸기</b>를 누르세요. 브라우저의 단축키 설정 화면이 열립니다.</p>
+  <table class="keys">
+    <tbody id="keys"></tbody>
+  </table>
+  <div class="keys-actions">
+    <button id="change-keys" type="button">단축키 바꾸기</button>
+    <span id="keys-note" class="empty"></span>
+  </div>
+
+  <div id="status" class="status">저장됨</div>
+
+  <script src="codecs.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>디코딩 도구 화면 시험</title></head>
+<body style="font:15px sans-serif;padding:20px">
+<p>확장 없이 content.js 화면만 시험하는 페이지 (chrome API 흉내)</p>
+<p id="v">aHR0cHM6Ly9raW8uYWMvYy9kS0hZSmFUMHh5VVFMV1JOemt5a2li</p>
+<p id="k">이건 국룰이지</p>
+<script>
+  // storage 흉내: 이 페이지 주소(hostname)에 국룰→아도겐 규칙
+  window.chrome = { storage: { local: { get: async () => ({ domainRules: { [location.hostname || 'localhost']: [{ from: '국룰', to: '아도겐' }] } }) } },
+                    runtime: { getManifest: () => ({ version: 'test' }), sendMessage: (m) => console.log('sendMessage', JSON.stringify(m)) } };
+  // content.js 는 window.__decodeTool_test.run(동작, 글자) 로 부른다. 예: run({ kind: 'decode', fromShortcut: true }, '')
+</script>
+<script src="../codecs.js"></script>
+<script src="../content.js"></script>
+</body></html>

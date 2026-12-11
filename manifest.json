@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "디코딩·변환 복사",
+  "version": "1.3.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7AxDQ6MRk3bCbV3N40TKvYZkAIy94AZYhjuiB8UDLT2rm9zRX4l90qtk0fk3oCssdqjLEDLLLH7YJZ6z9512m3IrG2H60Ahy4XGCRQrzPKv+KOnZNs7tUvCVNosdQWjfkzfEEjoA4Xk7LRlsI2Us8nr4OqBh1BP8TQHm2sFf2cS3TXtHzBEIktMNKxMbeOc9/pvll/su860SHzNsyZzHl9J6yGi1lkQAp9g2dWhA/xkteMEVGYEWaaKhHUOb535LIUlWTngFK9nxiViuHxs4754p7Z9C3B/d/pJMBnaYinESDcaO07eHtu9NscK+ptkwBuVEHOIIpCxm4DupNSkiiQIDAQAB",
+  "description": "선택한 값을 우클릭으로 디코딩·인코딩하고, 사이트별 규칙으로 바꿔서 복사합니다. (개인용)",
+  "permissions": ["contextMenus", "activeTab", "scripting", "storage", "clipboardWrite"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["codecs.js", "background.js"]
+  },
+  "commands": {
+    "recent-decode": { "suggested_key": { "default": "Alt+Shift+1" }, "description": "최근 디코딩" },
+    "recent-encode": { "suggested_key": { "default": "Alt+Shift+2" }, "description": "최근 인코딩" },
+    "transform-copy": { "suggested_key": { "default": "Alt+Shift+3" }, "description": "변환 복사" }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "decode-tool@local",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}
